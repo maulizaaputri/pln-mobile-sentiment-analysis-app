@@ -614,7 +614,16 @@ def load_models(mode):
             bertopic_model = BERTopic.load(
                 str(BERTOPIC_PATH)
             )
+        # FIX UMAP COSINE DISTANCE — STREAMLIT CLOUD
+        from scipy.spatial.distance import cosine as scipy_cosine
 
+        umap_model = bertopic_model.umap_model
+
+        if (
+            getattr(umap_model, "metric", None) == "cosine"
+            and getattr(umap_model, "_small_data", False)
+        ):
+            umap_model._input_distance_func = scipy_cosine
         # Pindahkan embedding model ke device aktif
 
         backend = getattr(

@@ -1269,10 +1269,10 @@ with left:
                         )
 
                 except Exception as error:
+                    import traceback
 
-                    st.error(
-                        f"Analisis gagal: {error}"
-                    )
+                    st.error(f"Analisis gagal: {error}")
+                    st.code(traceback.format_exc())
 
 
 # =========================================================

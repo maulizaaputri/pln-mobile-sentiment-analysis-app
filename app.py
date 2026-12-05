@@ -14,6 +14,15 @@ import streamlit as st
 from pathlib import Path
 from unittest.mock import patch
 
+# Hide Streamlit footer
+st.markdown("""
+<style>
+footer {
+    visibility: hidden !important;
+    height: 0 !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 # =========================================================
 # 1. KONFIGURASI DIREKTORI MODEL

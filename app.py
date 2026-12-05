@@ -14,15 +14,25 @@ import streamlit as st
 from pathlib import Path
 from unittest.mock import patch
 
-# Hide Streamlit footer
+
 st.markdown("""
 <style>
-footer {
+/* Hide Streamlit footer and creator attribution */
+footer,
+[data-testid="stFooter"],
+[data-testid="stBottom"],
+.stAppDeployButton {
+    display: none !important;
     visibility: hidden !important;
-    height: 0 !important;
+}
+
+/* Remove bottom spacing */
+.main .block-container {
+    padding-bottom: 0 !important;
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 # =========================================================
 # 1. KONFIGURASI DIREKTORI MODEL
